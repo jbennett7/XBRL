@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<link:linkbase xmlns:link="http://www.xbrl.org/2003/linkbase"
+               xmlns:xlink="http://www.w3.org/1999/xlink">
+    <link:calculationLink xlink:type="extended" xlink:role="http://example.com/role/CashFlow">
+        <link:loc xlink:type="locator" xlink:label="total" xlink:href="s.xsd#ex_Total"/>
+        <link:loc xlink:type="locator" xlink:label="in"    xlink:href="s.xsd#ex_Inflow"/>
+        <link:loc xlink:type="locator" xlink:label="out"   xlink:href="s.xsd#ex_Outflow"/>
+        <link:calculationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/summation-item"
+                             xlink:from="total" xlink:to="in"  order="1" weight="1.0"/>
+        <link:calculationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/summation-item"
+                             xlink:from="total" xlink:to="out" order="2" weight="-1.0"/>
+    </link:calculationLink>
+    <link:presentationLink xlink:type="extended" xlink:role="http://example.com/role/CashFlow">
+        <link:loc xlink:type="locator" xlink:label="total" xlink:href="s.xsd#ex_Total"/>
+        <link:loc xlink:type="locator" xlink:label="out"   xlink:href="s.xsd#ex_Outflow"/>
+        <link:presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child"
+                              xlink:from="total" xlink:to="out" order="1"/>
+    </link:presentationLink>
+</link:linkbase>

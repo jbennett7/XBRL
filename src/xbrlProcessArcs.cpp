@@ -47,6 +47,7 @@ RcppExport SEXP xbrlProcessArcs(SEXP epaDoc, SEXP arcTypeS) {
   CharacterVector preferredLabel(typeArc_nodeset_ln);
   CharacterVector fromHref(typeArc_nodeset_ln);
   CharacterVector toHref(typeArc_nodeset_ln);
+  CharacterVector weight(typeArc_nodeset_ln);
 
   xmlXPathObjectPtr typeLink_res = xmlXPathEvalExpression((xmlChar*) ("//*[local-name()='" + arcType_str + "Link']").data(), context);
   xmlNodeSetPtr typeLink_nodeset = typeLink_res->nodesetval;
@@ -148,6 +149,12 @@ RcppExport SEXP xbrlProcessArcs(SEXP epaDoc, SEXP arcTypeS) {
       } else {
 	preferredLabel[r] = NA_STRING;
       }
+      if ((tmp_str = xmlGetProp(typeArc_node, (xmlChar*) "weight"))) {
+          weight[r] = (char *) tmp_str;
+          xmlFree(tmp_str);
+      } else {
+          weight[r] = NA_STRING;
+      }
 
       r++;
     }
@@ -169,5 +176,6 @@ RcppExport SEXP xbrlProcessArcs(SEXP epaDoc, SEXP arcTypeS) {
 			   Named("contextElement")=contextElement,
 			   Named("preferredLabel")=preferredLabel,
 			   Named("fromHref")=fromHref,
-			   Named("toHref")=toHref);
+			   Named("toHref")=toHref,
+         Named("weight")=weight);
 }
