@@ -16,6 +16,8 @@
 ## along with XBRL. If not, see <http://www.gnu.org/licenses/>.
 
 
+#' @export
+#' @noRd
 xbrlProcessElements <- function(doc) {
   .Call("xbrlProcessElements", doc, PACKAGE="XBRL")
 }

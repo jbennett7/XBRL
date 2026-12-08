@@ -15,7 +15,8 @@
 ## You should have received a copy of the GNU General Public License
 ## along with XBRL. If not, see <http://www.gnu.org/licenses/>.
 
-
+#' @export
+#' @noRd
 XBRL <- function() {
   self <- list(element=NULL, role=NULL,
                label=NULL, presentation=NULL, definition=NULL, calculation=NULL,

@@ -16,6 +16,8 @@
 ## along with XBRL. If not, see <http://www.gnu.org/licenses/>.
 
 
+#' @export
+#' @noRd
 xbrlGetImportNames <- function(doc) {
   .Call("xbrlGetImportNames", doc, PACKAGE="XBRL")
 }

@@ -16,6 +16,8 @@
 ## along with XBRL. If not, see <http://www.gnu.org/licenses/>.
 
 
+#' @export
+#' @noRd
 xbrlSECdev01 <- function(xbrl.vars) {
   self <- xbrl.vars
 

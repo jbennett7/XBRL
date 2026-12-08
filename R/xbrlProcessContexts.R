@@ -16,6 +16,8 @@
 ## along with XBRL. If not, see <http://www.gnu.org/licenses/>.
 
 
+#' @export
+#' @noRd
 xbrlProcessContexts <- function(doc) {
   .Call("xbrlProcessContexts", doc, PACKAGE="XBRL")
 }

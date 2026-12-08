@@ -2,4 +2,4 @@
 
 PKG_CXXFLAGS=-I${LIB_XML}/include/libxml2 -I${LIB_XML}/include -DLIBXML_STATIC
 
-PKG_LIBS = $(shell "${R_HOME}/bin${R_ARCH_BIN}/Rscript.exe" -e "Rcpp:::LdFlags()") -L${LIB_XML}/lib -lxml2 -liconv -lz -lws2_32
+PKG_LIBS = -L${LIB_XML}/lib -lxml2 -liconv -lz -lws2_32

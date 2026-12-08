@@ -16,6 +16,8 @@
 ## along with XBRL. If not, see <http://www.gnu.org/licenses/>.
 
 
+#' @export
+#' @noRd
 xbrlParse <- function(file) {
   if(!file.exists(file)) {
     stop(file, " does not exists. Aborting.\n")

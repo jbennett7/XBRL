@@ -16,6 +16,8 @@
 ## along with XBRL. If not, see <http://www.gnu.org/licenses/>.
 
 
+#' @export
+#' @noRd
 xbrlProcessFootnotes <- function(doc) {
   .Call("xbrlProcessFootnotes", doc, PACKAGE="XBRL")
 }

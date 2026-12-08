@@ -15,7 +15,8 @@
 ## You should have received a copy of the GNU General Public License
 ## along with XBRL. If not, see <http://www.gnu.org/licenses/>.
 
-
+#' @export
+#' @noRd
 xbrlDoAll <- function(file.inst, cache.dir="xbrl.Cache",
                       prefix.out=NULL, verbose=FALSE,
                       delete.cached.inst=TRUE) {

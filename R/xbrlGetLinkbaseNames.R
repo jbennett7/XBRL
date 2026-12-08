@@ -16,6 +16,8 @@
 ## along with XBRL. If not, see <http://www.gnu.org/licenses/>.
 
 
+#' @export
+#' @noRd
 xbrlGetLinkbaseNames <- function(doc) {
   .Call("xbrlGetLinkbaseNames", doc, PACKAGE="XBRL")
 }

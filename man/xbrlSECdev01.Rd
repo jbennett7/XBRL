@@ -15,9 +15,9 @@ xbrlSECdev01(xbrl.vars)
 }
 \value{a list of "methods"}
 \details{
-  \itemize{
-    \item{showPresentationHierarchy(showLabels=TRUE, showFacts=FALSE,
-      file="")}{ Shows a tree of the presentations provided.}
+  \describe{
+    \item{\code{showPresentationHierarchy(showLabels = TRUE, showFacts = FALSE, file = "")}}{
+      Shows a tree of the presentations provided.}
   }
 }
 \author{

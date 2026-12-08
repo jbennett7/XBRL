@@ -1,10 +1,4 @@
-AC_INIT([XBRL], 0.99.19OC)
-
-## Use Rscript to query Rcpp for compiler and linker flags
-## link flag providing library as well as path to library,
-## and optionally rpath
-RCPP_LDFLAGS="`${R_HOME}/bin/Rscript -e 'Rcpp:::LdFlags()'`"
-
+AC_INIT([XBRL], [1.1.3])
 
 ## Use xml2-config to find arguments for compiler + linker flags
 ##
@@ -24,8 +18,8 @@ fi
 
 # Now substitute these variables
 # in src/Makevars.in to create src/Makevars
-AC_SUBST(RCPP_LDFLAGS)
 AC_SUBST(XML2_CPPFLAGS)
 AC_SUBST(XML2_LIBS)
 
+AC_CONFIG_FILES([src/Makevars])
 AC_OUTPUT()

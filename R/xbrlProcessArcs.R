@@ -16,6 +16,8 @@
 ## along with XBRL. If not, see <http://www.gnu.org/licenses/>.
 
 
+#' @export
+#' @noRd
 xbrlProcessArcs <- function(doc, arcType) {
   .Call("xbrlProcessArcs", doc, arcType, PACKAGE="XBRL")
 }
