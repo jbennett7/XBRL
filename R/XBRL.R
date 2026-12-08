@@ -55,27 +55,7 @@ XBRL <- function() {
     if (!(gsub("^(http|https|ftp)://.*$", "\\1", file) %in% c("http", "https", "ftp"))) {
       return (file)
     }
-    bname <- gsub("[^A-Za-z0-9._-]", "_", file)
-    cached.file <- paste0(cache.dir, "/", bname)
-    if (!file.exists(cached.file)) {
-      if (verbose) {
-        cat(paste0("Downloading ",file," to cache dir..."))
-      }
-
-      status <- try(download.file(file, cached.file, quiet = !verbose),
-                    silent=TRUE)
-
-      if (class(status)[1] == "try-error" || status == 1) {
-        unlink(cached.file)
-        stop(status, "\n")
-      }
-      
-    } else {
-      if (verbose) {
-        cat("Using file from cache dir...\n")
-      }
-    }
-    cached.file
+    cache_file(file, cache.dir, verbose)
   }
   
   openInstance <- function(file.inst) {
